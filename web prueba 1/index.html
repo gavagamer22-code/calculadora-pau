@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Calcula tu nota de acceso a la universidad con la calculadora oficial PAU / EBAU. Herramienta educativa para estudiantes de Bachillerato en España.">
+    <title>Calculadora Nota de Admisión PAU / EBAU - Oficial España</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="site-wrapper">
+        <aside class="ad-sidebar ad-left">
+            <div class="ad-placeholder">
+                <span>Espacio Publicitario</span>
+            </div>
+        </aside>
+
+        <div class="container main-content">
+            <header>
+                <h1>Calculadora Nota de Admisión PAU / EBAU</h1>
+                <p>Calcula tu nota de acceso a la universidad de forma rápida y sencilla</p>
+            </header>
+
+            <main>
+                <form id="calculator-form" onsubmit="event.preventDefault()">
+                    <section class="card input-group">
+                        <h2>Fase General</h2>
+
+                        <div class="input-wrapper">
+                            <label for="bachillerato">Nota Media Bachillerato (0-10)</label>
+                            <input type="number" id="bachillerato" min="0" max="10" step="0.01" placeholder="Ej: 8.50"
+                                required aria-label="Nota Media Bachillerato">
+                        </div>
+
+                        <div class="input-wrapper">
+                            <label for="fase_obligatoria">Fase Obligatoria PAU (0-10)</label>
+                            <input type="number" id="fase_obligatoria" min="0" max="10" step="0.01"
+                                placeholder="Ej: 7.80" required aria-label="Nota Fase Obligatoria PAU">
+                        </div>
+                    </section>
+
+                    <section class="card input-group">
+                        <h2>Fase Específica (Voluntaria)</h2>
+
+                        <div class="subject-row">
+                            <div class="input-wrapper">
+                                <label for="materia1">Materia Específica 1</label>
+                                <input type="number" id="materia1" min="0" max="10" step="0.01" placeholder="Ej: 9.00">
+                            </div>
+                            <div class="input-wrapper weighting">
+                                <label for="ponderacion1">Ponderación</label>
+                                <select id="ponderacion1">
+                                    <option value="0.2">0.2</option>
+                                    <option value="0.1">0.1</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="subject-row">
+                            <div class="input-wrapper">
+                                <label for="materia2">Materia Específica 2</label>
+                                <input type="number" id="materia2" min="0" max="10" step="0.01" placeholder="Ej: 8.50">
+                            </div>
+                            <div class="input-wrapper weighting">
+                                <label for="ponderacion2">Ponderación</label>
+                                <select id="ponderacion2">
+                                    <option value="0.2">0.2</option>
+                                    <option value="0.1">0.1</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="actions">
+                        <button type="button" id="reset-btn" class="btn-reset">Reiniciar Calculadora</button>
+                    </div>
+                </form>
+
+                <section class="card result-card" aria-live="polite">
+                    <div class="result-header">Tu Nota de Admisión</div>
+                    <div class="result-value" id="final-result">0.000</div>
+
+                    <div class="result-breakdown">
+                        <div class="breakdown-item">
+                            <span>Nota Base de Acceso (60% Bach + 40% PAU):</span>
+                            <span id="access-grade">0.000</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <section class="educational-content">
+                <article class="content-block">
+                    <h2>¿Cómo se calcula la nota de admisión?</h2>
+                    <p>La nota de admisión a la universidad en España se compone de tres partes principales: la nota
+                        media
+                        de Bachillerato, la fase obligatoria de la PAU/EBAU y la fase voluntaria o específica.</p>
+                    <div class="formula-box">
+                        <p><strong>Nota Acceso (Máx 10)</strong> = (Bachillerato × 0.6) + (Fase Obligatoria × 0.4)</p>
+                        <p><strong>Nota Admisión (Máx 14)</strong> = Nota Acceso + (Materia 1 × Ponderación) + (Materia
+                            2 ×
+                            Ponderación)</p>
+                    </div>
+                    <p class="note">* Las materias específicas solo suman si la nota obtenida es igual o superior a 5.
+                    </p>
+                </article>
+
+                <article class="content-block">
+                    <h2>Pasos para calcularla manualmente</h2>
+                    <ol class="steps-list">
+                        <li>Multiplica tu nota media de Bachillerato por <strong>0.6</strong>.</li>
+                        <li>Multiplica la nota media de la fase obligatoria de la PAU por <strong>0.4</strong>.</li>
+                        <li>Suma ambos resultados para obtener tu <strong>Nota de Acceso</strong> (CAU).</li>
+                        <li>Si te has examinado de materias específicas, multiplica la nota de cada una por su
+                            ponderación
+                            (<strong>0.1 o 0.2</strong> según la carrera).</li>
+                        <li>Suma el resultado de las dos mejores materias específicas a tu Nota de Acceso.</li>
+                    </ol>
+                </article>
+
+                <article class="content-block faq-section">
+                    <h2>Preguntas Frecuentes (FAQ)</h2>
+                    <details>
+                        <summary>¿Qué asignaturas ponderan 0.2?</summary>
+                        <p>Las asignaturas que ponderan 0.2 dependen de la carrera y la universidad a la que quieras
+                            acceder. Generalmente, son aquellas materias de modalidad más relacionadas con el grado
+                            universitario.</p>
+                    </details>
+                    <details>
+                        <summary>¿Cuánto dura la nota de la fase específica?</summary>
+                        <p>Las notas de la fase específica (voluntaria) tienen una validez de dos cursos académicos
+                            siguientes a la superación de la prueba.</p>
+                    </details>
+                    <details>
+                        <summary>¿Qué pasa si suspendo una materia específica?</summary>
+                        <p>Si suspendes una materia específica (nota inferior a 5), esa nota no se tendrá en cuenta para
+                            el
+                            cálculo de la admisión. No resta, simplemente no suma.</p>
+                    </details>
+                </article>
+            </section>
+
+            <footer>
+                <div class="footer-links">
+                    <a href="aviso-legal.html">Aviso Legal</a>
+                    <span class="separator">•</span>
+                    <a href="politica-privacidad.html">Política de Privacidad</a>
+                    <span class="separator">•</span>
+                    <a href="politica-cookies.html">Política de Cookies</a>
+                    <span class="separator">•</span>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+                <p>© 2024 Calculadora Oficial PAU - Herramienta Educativa Gratuita</p>
+            </footer>
+        </div>
+
+        <aside class="ad-sidebar ad-right">
+            <div class="ad-placeholder">
+                <span>Espacio Publicitario</span>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
